@@ -1,0 +1,2 @@
+Added a local benchmark for construction, iteration, freezing, and hashing
+with the Python and compiled implementations -- by :user:`Claire-ovo`.
