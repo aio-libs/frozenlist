@@ -4,7 +4,6 @@ import sys
 from pathlib import Path
 
 import frozenlist
-from frozenlist import FrozenList, PyFrozenList
 
 
 def test_benchmark_reports_available_implementations() -> None:
@@ -19,6 +18,8 @@ def test_benchmark_reports_available_implementations() -> None:
     )
     output = result.stdout
     assert "python" in output.splitlines()
-    assert ("extension" in output.splitlines()) == (FrozenList is not PyFrozenList)
+    assert ("extension" in output.splitlines()) == (
+        frozenlist.FrozenList is not frozenlist.PyFrozenList
+    )
     assert "construct and freeze" in output
     assert "hash" in output
