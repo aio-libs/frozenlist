@@ -441,7 +441,8 @@ class TestFrozenList(FrozenListMixin):
 
     @pytest.mark.skipif(FrozenList is PyFrozenList, reason="C extension only")
     def test_index_item_keyword(self) -> None:
-        assert self.FrozenList([1, 2, 1]).index(item=1) == 0
+        # The extension accepts this legacy keyword; the shared sequence stub does not.
+        assert self.FrozenList([1, 2, 1]).index(item=1) == 0  # type: ignore[call-arg]
 
 
 class TestFrozenListPy(FrozenListMixin):
