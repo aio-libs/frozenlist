@@ -1,0 +1,1 @@
+Fixed the C extension to accept optional search bounds in the ``index`` method, matching the Python version -- by :user:`shencike`.

@@ -156,6 +156,26 @@ class FrozenListMixin:
         _list = self.FrozenList([1])
         assert _list.index(1) == 0
 
+    @pytest.mark.parametrize(
+        ("bounds", "expected"),
+        [((1,), 2), ((-2,), 2), ((1, 3), 2), ((0, -1), 0)],
+    )
+    def test_index_bounds(self, bounds: tuple[int, ...], expected: int) -> None:
+        _list = self.FrozenList([1, 2, 1])
+        _list.freeze()
+        assert _list.index(1, *bounds) == expected
+
+    def test_index_keyword_bounds(self) -> None:
+        _list = self.FrozenList([1, 2, 1])
+        assert _list.index(1, start=1, stop=3) == 2
+        assert _list.index(1, start=1, stop=None) == 2
+
+    @pytest.mark.parametrize("bounds", [(1, 2), (0, 0), (3,)])
+    def test_index_outside_bounds(self, bounds: tuple[int, ...]) -> None:
+        _list = self.FrozenList([1, 2, 1])
+        with pytest.raises(ValueError):
+            _list.index(1, *bounds)
+
     def test_remove(self) -> None:
         _list = self.FrozenList([1])
         _list.remove(1)
@@ -418,6 +438,10 @@ class FrozenListMixin:
 
 class TestFrozenList(FrozenListMixin):
     FrozenList = FrozenList  # type: ignore[assignment]  # FIXME
+
+    @pytest.mark.skipif(FrozenList is PyFrozenList, reason="C extension only")
+    def test_index_item_keyword(self) -> None:
+        assert self.FrozenList([1, 2, 1]).index(item=1) == 0
 
 
 class TestFrozenListPy(FrozenListMixin):
