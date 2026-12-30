@@ -2,7 +2,3 @@ Fixed the pure-Python ``FrozenList`` silently accepting no-op
 mutations such as ``clear()`` on a frozen empty list, so it now
 raises ``RuntimeError`` like the Cython implementation -- by
 :user:`pawanriko`.
-
-
-
-
