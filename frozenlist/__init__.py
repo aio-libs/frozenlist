@@ -64,6 +64,45 @@ class FrozenList(MutableSequence):
             raise RuntimeError("Cannot modify frozen list.")
         self._items.insert(pos, item)
 
+    def __contains__(self, item):
+        return item in self._items
+
+    def __iadd__(self, items):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        self._items += list(items)
+        return self
+
+    def append(self, item):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        self._items.append(item)
+
+    def clear(self):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        self._items.clear()
+
+    def extend(self, items):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        self._items += list(items)
+
+    def pop(self, index=-1):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        return self._items.pop(index)
+
+    def remove(self, item):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        self._items.remove(item)
+
+    def reverse(self):
+        if self._frozen:
+            raise RuntimeError("Cannot modify frozen list.")
+        self._items.reverse()
+
     def __repr__(self):
         return f"<FrozenList(frozen={self._frozen}, {self._items!r})>"
 
