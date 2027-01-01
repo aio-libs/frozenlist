@@ -83,8 +83,10 @@ cdef class FrozenList:
         self._items += list(items)
         return self
 
-    def index(self, item):
-        return self._items.index(item)
+    def index(self, item, start=0, stop=None):
+        if stop is None:
+            return self._items.index(item, start)
+        return self._items.index(item, start, stop)
 
     def remove(self, item):
         self._check_frozen()

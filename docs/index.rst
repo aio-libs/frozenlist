@@ -19,6 +19,8 @@ API
 
    The list implements all :class:`collections.abc.MutableSequence`
    methods plus two additional APIs.
+   Like a list, its ``index`` method accepts optional ``start`` and
+   ``stop`` bounds for the search.
 
    .. attribute:: frozen
 
