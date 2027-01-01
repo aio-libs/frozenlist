@@ -25,4 +25,18 @@ the docs <MyST docs_>`_ to learn more on how to use it.
 .. _Read The Docs: https://readthedocs.org
 .. _Sphinx: https://www.sphinx-doc.org
 
+----------------------
+Running the benchmarks
+----------------------
+
+From the repository root, run:
+
+.. code-block:: shell-session
+
+   $ python -m benchmarks.benchmark
+
+The script reports the best of five batches in microseconds per operation.
+It measures the Python implementation and, when built, the C extension.
+Use the same interpreter, build configuration, and machine for comparisons.
+
 .. include:: ../../CHANGES/README.rst
